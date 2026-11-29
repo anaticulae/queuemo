@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v1.29.3 (2026-11-29)
+
+### Chores
+
+- **docker**: Copy missing files
+  ([`26a87ac`](https://github.com/anaticulae/queuemo/commit/26a87ac4c8313ce72dc4a1666563ec6689588dda))
+
+
 ## v1.29.2 (2026-11-29)
 
 ### Chores
