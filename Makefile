@@ -25,6 +25,9 @@ docker-build-smoke: docker-build-prod
 docker-upload: docker-build
 	docker push $(IMAGE_NAME)
 
+docker-upload-prod: docker-build-prod
+	docker push $(IMAGE_NAME_PROD)
+
 docker-doctest: docker-build
 	docker run\
 		-v $(CURDIR):/var/workdir \

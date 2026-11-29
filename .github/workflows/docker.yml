@@ -17,6 +17,8 @@ jobs:
       - name: Build image
         run: |
           make docker-build
+          make docker-build-prod
       - name: Push image
         run: |-
           make docker-upload
+          make docker-upload-prod
