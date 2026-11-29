@@ -1,6 +1,20 @@
 # CHANGELOG
 
 
+## v1.29.2 (2026-11-29)
+
+### Chores
+
+- **docker**: Upgrade base image
+  ([`895cf6a`](https://github.com/anaticulae/queuemo/commit/895cf6a6c9c0f9ff8bb2eb85388310ac666b627f))
+
+- **make**: Public prod image
+  ([`baca873`](https://github.com/anaticulae/queuemo/commit/baca8736e0ab298c3737e45a0194ec94a467bc4b))
+
+- **requirements**: Upgrade pyproject.toml
+  ([`3182bd7`](https://github.com/anaticulae/queuemo/commit/3182bd7f45d194bdfcee3af8397ac1b06c1b7813))
+
+
 ## v1.29.1 (2026-11-27)
 
 ### Chores
