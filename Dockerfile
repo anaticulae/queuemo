@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /var/install
 
-COPY pyproject.toml .
+COPY pyproject.toml README LICENSE .
 
 RUN pip install .[dev]
 RUN pip install .
