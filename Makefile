@@ -95,8 +95,7 @@ docker-run-prod: docker-build-prod
 
 docker-run-smoke: docker-build-smoke
 	docker run\
-		-v $(CURDIR):/var/workdir \
-		-e HOVERPOWER_STORE=/var/workdir/hoverpower/repo \
+		-v $(CURDIR):/data/hoverpower/repo \
 		-e HOVERPOWER_SECRET \
 		-e JOBS=10 \
 		-e RUNTIME=5 \
