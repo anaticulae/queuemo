@@ -38,8 +38,8 @@ def patch_todo(td, mp, copy=True):  # pylint:disable=W0613
     """
     with LOCK:
         td = str(td)
-        todopath = os.path.join(td, 'todo_')
-        readypath = os.path.join(td, 'ready_')
+        todopath = utilo.join(td, 'todo_')
+        readypath = utilo.join(td, 'ready_')
         os.makedirs(readypath, exist_ok=True)
         if copy:
             # Copy content from todo

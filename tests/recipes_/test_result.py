@@ -7,9 +7,8 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import os
-
 import pytest
+import utilo
 import utilotest
 
 import queuemo.recipes
@@ -28,9 +27,9 @@ def run_resultview(workspace, jobid, mp):
         completed = runner.finish()
         # Hint: do not use link, cause multiprocessed tests modify global
         # variables.
-        readypath = os.path.join(workspace, 'ready_', jobid)
+        readypath = utilo.join(workspace, 'ready_', jobid)
         # ensure that published worked
-        assert os.path.exists(readypath), readypath
+        assert utilo.exists(readypath), readypath
     return completed
 
 

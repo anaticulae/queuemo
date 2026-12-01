@@ -63,5 +63,5 @@ def extract_todo(files):
     tests.update.extract_examples(files)
 
 
-GENERATED = utilo.exists(os.path.join(hoverpower.generated(), 'todo'))
+GENERATED = utilo.exists(utilo.join(hoverpower.generated(), 'todo'))
 generated = pytest.mark.skipif(not GENERATED, reason='generate test test')

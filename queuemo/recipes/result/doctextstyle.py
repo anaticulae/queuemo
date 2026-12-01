@@ -7,8 +7,6 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import os
-
 import iamraw.sections
 import qvlink
 import utilo
@@ -80,7 +78,7 @@ def after(flow: queuemo.runtime.api.RecipeIO):
 
     resultview = qvlink.resultview(flow.document)
     # TODO: REMOVE LATER
-    if not os.path.exists(resultview):
+    if not utilo.exists(resultview):
         return
     # copy detected required style information to display in user
     # interface.

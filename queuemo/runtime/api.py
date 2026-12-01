@@ -89,8 +89,8 @@ class RecipeIO:
     @property
     def sourcepath(self) -> str:
         """Path where pdf document is stored without file extention."""
-        resource = os.path.join(self.todopath, self.document)
-        assert os.path.exists(resource), resource
+        resource = utilo.join(self.todopath, self.document)
+        assert utilo.exists(resource), resource
         return resource
 
     @property
@@ -98,7 +98,7 @@ class RecipeIO:
         # TODO: RENAME TO TMP_COMMON
         if self.tmppath.endswith('.tmp'):
             return self.tmppath
-        result = os.path.join(self.tmppath, '../.tmp')
+        result = utilo.join(self.tmppath, '../.tmp')
         result = os.path.normpath(result)
         return result
 
@@ -106,7 +106,7 @@ class RecipeIO:
     def main(self) -> str:
         if not self.outpath:
             return None
-        parent = os.path.join(self.outpath, '..')
+        parent = utilo.join(self.outpath, '..')
         parent = os.path.normpath(parent)
         return parent
 
@@ -117,8 +117,8 @@ class RecipeIO:
     def package(self, item) -> str:
         """Path to package step."""
         parent = os.path.split(self.tmppath)[0]
-        path = os.path.join(parent, item)
-        assert os.path.exists(path), path
+        path = utilo.join(parent, item)
+        assert utilo.exists(path), path
         return path
 
     def publish_linting(self, verbose: bool = False):
@@ -136,7 +136,7 @@ class RecipeIO:
     def publish(self, folder=None, pattern='*.*'):
         source = self.tmppath
         if folder is not None:
-            source = os.path.join(self.tmppath, folder)
+            source = utilo.join(self.tmppath, folder)
         if self.outpath:
             utilo.copy_content(source, self.outpath, pattern=pattern)
         else:

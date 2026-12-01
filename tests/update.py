@@ -20,8 +20,8 @@ import tests.resources
 
 
 def extract_examples(files):
-    todo = os.path.join(hoverpower.generated(), 'todo')
-    if os.path.exists(todo):
+    todo = utilo.join(hoverpower.generated(), 'todo')
+    if utilo.exists(todo):
         utilo.log(f'todo already exists: {todo}')
         return
     os.makedirs(todo)

@@ -7,8 +7,6 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import os
-
 import hoverpower
 import pytest
 import qvlink
@@ -54,8 +52,8 @@ def test_run_single(mp, td, capsys):
         capsys,
     )
 
-    assert os.path.exists(os.path.join(workspace, 'fastview'))
-    assert os.path.exists(os.path.join(workspace, 'result/__optimized__'))
+    assert utilo.exists(utilo.join(workspace, 'fastview'))
+    assert utilo.exists(utilo.join(workspace, 'result/__optimized__'))
 
 
 @pytest.mark.skip(reason='supported now, look for other document, enable later')
@@ -93,5 +91,5 @@ def test_no_text_content(td):
 #         capsys=None,
 #     )
 
-#     assert os.path.exists(os.path.join(sink, 'fastview'))
-#     assert os.path.exists(os.path.join(sink, 'result/__optimized__'))
+#     assert utilo.exists(utilo.join(sink, 'fastview'))
+#     assert utilo.exists(utilo.join(sink, 'result/__optimized__'))

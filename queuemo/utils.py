@@ -8,10 +8,9 @@
 # =============================================================================
 """Store experimental code here."""
 
-import os
-
 import capita.path
 import serializeraw
+import utilo
 
 
 def select_pages(path: str, select, noselect=None) -> str:
@@ -79,7 +78,7 @@ def pages2str(pages: tuple) -> str:
 
 
 def exists(filename: str, sources: list) -> bool:
-    return any(os.path.exists(os.path.join(source, filename)) for source in sources)  # yapf:disable
+    return any(utilo.exists(utilo.join(source, filename)) for source in sources)
 
 
 def assert_classes(items):

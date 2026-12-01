@@ -134,7 +134,7 @@ def nextjob() -> int:
     # TODO: INTRODUCE MORE USERFRIENDLY SCHEDULER, RUN SHORT DOCS FIRST?
     todopath = configos.todo(True)
     for jobnumber in os.listdir(todopath):
-        itempath = os.path.join(todopath, jobnumber)
+        itempath = utilo.join(todopath, jobnumber)
         if os.path.isfile(itempath):
             # require input folder, not a single file
             utilo.error(f'file: not a input resource: {itempath}')
@@ -152,8 +152,8 @@ def nextjob() -> int:
 
 def copy(job):
     """Copy job to temporary workspace folder."""
-    path = os.path.join(configos.todo(), job)
-    assert os.path.exists(path), str(path)
+    path = utilo.join(configos.todo(), job)
+    assert utilo.exists(path), str(path)
     # determine tmporary folder and copy todo
     workspace = utilo.tmpfile(queuemo.ROOT)
     # copy todo to temporary folder
@@ -167,9 +167,9 @@ def copy(job):
 
 
 def work(workspace, config):
-    assert os.path.exists(workspace), str(workspace)
+    assert utilo.exists(workspace), str(workspace)
     current = jobid(workspace)
-    outpath = os.path.join(configos.todo(), current)
+    outpath = utilo.join(configos.todo(), current)
     queuemo.runtime.execute.run_document(
         workspace,
         documentid=jobid(workspace),
@@ -179,7 +179,7 @@ def work(workspace, config):
 
 
 def jobid(path: str) -> str:
-    info_path = os.path.join(path, qvlink.JOB_FILE_NAME)
-    assert os.path.exists(info_path), str(info_path)
+    info_path = utilo.join(path, qvlink.JOB_FILE_NAME)
+    assert utilo.exists(info_path), str(info_path)
     info = qvlink.load_job(info_path)
     return info.name

@@ -10,6 +10,8 @@
 import importlib.metadata
 import os
 
+import utilo
+
 import queuemo.__patch__
 from queuemo.runtime.api import RecipeIO
 from queuemo.runtime.scheduler import isrequired
@@ -17,7 +19,7 @@ from queuemo.runtime.scheduler import required
 
 __version__ = importlib.metadata.version('queuemo')
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+ROOT = os.path.abspath(utilo.join(os.path.dirname(__file__), '..'))
 
 PROCESS = 'queuemo'
 

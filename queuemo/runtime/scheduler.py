@@ -164,7 +164,7 @@ def collect(path: str) -> dict:
     result = {}
     for item in items:
         stepname = utilo.file_name(item)
-        source = os.path.join(path, item)
+        source = utilo.join(path, item)
         module = utilo.load_module(source)
         if not hasattr(module, 'run'):
             utilo.error(f'could not load recipe step: `{item}` in `{module}`')
@@ -218,7 +218,7 @@ def load(path: str) -> ComposedRecipe:
 
     Load recipse and compose them afterwards to run in `runner`.
     """
-    assert os.path.exists(path), path
+    assert utilo.exists(path), path
     parent = os.path.basename(path)
     collected = collect(path)
     composed = compose(collected, parent=parent)

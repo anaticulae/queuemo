@@ -8,7 +8,6 @@
 # =============================================================================
 
 import contextlib
-import os
 
 import utilo
 
@@ -32,7 +31,7 @@ def runtime(
         # Hint: do not use link, cause multiprocessed tests modify global
         # variables.
         # outpath = qvlink.todo(document)
-        outpath = os.path.join(workspace, 'todo_', document)
+        outpath = utilo.join(workspace, 'todo_', document)
         current = queuemo.runtime.runtime.RecipeRuntime(
             workspace=workspace,
             document=document,

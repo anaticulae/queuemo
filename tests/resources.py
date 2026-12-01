@@ -7,9 +7,8 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import os
-
 import hoverpower
+import utilo
 
 import queuemo
 
@@ -17,9 +16,9 @@ hoverpower.setup(queuemo.ROOT)
 
 RESOURCES = hoverpower.generated()
 
-TODO = os.path.join(RESOURCES, 'todo')
+TODO = utilo.join(RESOURCES, 'todo')
 
 EXAMPLE_JOB_ID = '8166109011'
 EXAMPLE_SEC_JOB_ID = '2324123123'
-EXAMPLE_JOB_PATH = os.path.join(TODO, EXAMPLE_JOB_ID)
-EXAMPLE_PDF = os.path.join(EXAMPLE_JOB_PATH, EXAMPLE_JOB_ID)
+EXAMPLE_JOB_PATH = utilo.join(TODO, EXAMPLE_JOB_ID)
+EXAMPLE_PDF = utilo.join(EXAMPLE_JOB_PATH, EXAMPLE_JOB_ID)

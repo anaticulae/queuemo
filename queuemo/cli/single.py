@@ -64,7 +64,7 @@ def in_out_verbose_path():
     outpath = inpath
     utilo.log(f'write result to: {outpath}')
     # patch todo outpath path. TODO: INVESTIGATE HERE?
-    todopath = os.path.normpath(os.path.join(inpath, os.path.pardir))
+    todopath = os.path.normpath(utilo.join(inpath, os.path.pardir))
     configos.todo = lambda _=False: todopath
     configos.ready = lambda _=False: todopath
     return inpath, outpath, verbose
@@ -110,7 +110,7 @@ def create_todo(inpath, outpath):
             exist_ok=True,
         )
     except OSError:
-        utilo.error(f'{os.path.join(outpath, outname)} already exists')
+        utilo.error(f'{utilo.join(outpath, outname)} already exists')
         return utilo.FAILURE
     utilo.log(f'create job description in {outpath}')
     return outpath

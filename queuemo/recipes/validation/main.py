@@ -7,8 +7,6 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import os
-
 import iamraw
 import layouta
 import qvlink
@@ -28,7 +26,7 @@ def before(flow: queuemo.runtime.api.RecipeIO):
     queuemo.recipes.logger.start()
     # ensure that todo path exists
     todo = qvlink.todo(flow.document)
-    assert os.path.exists(todo), f'todo does not exists: {todo}'
+    assert utilo.exists(todo), f'todo does not exists: {todo}'
     qvlink.start_progress(flow.document)
 
 
@@ -60,7 +58,7 @@ def run(flow: queuemo.runtime.api.RecipeIO) -> list:
 @queuemo.required
 def after(flow: queuemo.runtime.api.RecipeIO):
     # check that document contains some text content
-    todo = os.path.join(qvlink.todo(flow.document), flow.document)
+    todo = utilo.join(qvlink.todo(flow.document), flow.document)
     queuemo.runnable.rawmaker(
         inpath=todo,
         outpath=flow.tmppath,

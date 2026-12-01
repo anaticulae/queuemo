@@ -7,8 +7,6 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import os
-
 import qvlink
 import utilo
 
@@ -48,7 +46,7 @@ def after(flow: queuemo.runtime.api.RecipeIO):
     ready = qvlink.ready(flow.document)
     if utilo.outfile():
         content = queuemo.recipes.logger.content()
-        logpath = os.path.join(ready, 'done')
+        logpath = utilo.join(ready, 'done')
         # write current document log to result
         utilo.log(f'write log to: {logpath}')
         utilo.file_replace(logpath, content)

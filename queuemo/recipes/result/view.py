@@ -103,7 +103,7 @@ def after(flow: queuemo.runtime.api.RecipeIO):
     resultview = qvlink.resultview(flow.document)
     utilo.copy_content(
         flow.tmppath,
-        os.path.join(resultview, 'view'),
+        utilo.join(resultview, 'view'),
         pattern='feedback__plot_*.png',
         verbose=True,
     )
@@ -111,7 +111,7 @@ def after(flow: queuemo.runtime.api.RecipeIO):
     pdfview = utilo.join(flow.tmppath, 'pdfview')
     utilo.copy_content(
         pdfview,
-        os.path.join(resultview, 'view'),
+        utilo.join(resultview, 'view'),
         pattern='*.png',
         verbose=True,
     )

@@ -18,8 +18,6 @@
 3b. Judge reference to area of bibliography
 """
 
-import os
-
 import iamraw.sections
 import qvlink
 import utilo
@@ -72,7 +70,7 @@ def after(flow: queuemo.runtime.api.RecipeIO):
     flow.publish_linting()
     resultview = qvlink.resultview(flow.document)
     # TODO: REMOVE LATER
-    if not os.path.exists(resultview):
+    if not utilo.exists(resultview):
         return
     utilo.copy_content(
         flow.tmppath,
@@ -82,7 +80,7 @@ def after(flow: queuemo.runtime.api.RecipeIO):
     )
     utilo.copy_content(
         flow.tmppath,
-        os.path.join(resultview, 'view'),
+        utilo.join(resultview, 'view'),
         pattern='decider_bibliography__plot_year_histogram.png',
         verbose=True,
     )

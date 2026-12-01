@@ -48,7 +48,7 @@ def run(
         completed = utilo.run(cmd, timeout=timeout)
 
     utilo.log(completed.stdout)
-    assert os.path.exists(outpath), str(outpath)
+    assert utilo.exists(outpath), str(outpath)
     return completed
 
 
@@ -59,7 +59,7 @@ def prepare_run(inpath, outpath, prefix):
     outpath = os.path.normpath(outpath)
     inpath = [os.path.normpath(item) for item in inpath]
     for item in inpath:
-        assert os.path.exists(item), item
+        assert utilo.exists(item), item
     # single inputpath does not produces -i, see str.join docu
     inpath: str = ' -i '.join(inpath)
     prefix = f'--prefix={prefix}' if prefix else ''

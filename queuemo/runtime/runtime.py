@@ -72,9 +72,8 @@ class RecipeRuntime:
             return None
         current = self.todo.pop(0)
         try:
-            tmppath = os.path.join(self.workspace, current.name)
-            outpath = os.path.join(self.outpath,
-                                   current.name) if self.outpath else None
+            tmppath = utilo.join(self.workspace, current.name)
+            outpath = utilo.join(self.outpath, current.name) if self.outpath else None # yapf:disable
             flow = queuemo.runtime.api.RecipeIO(
                 workspace=self.workspace,
                 document=self.document,
@@ -156,7 +155,7 @@ def run(  # pylint:disable=R1260
         RuntimeError: if some failure occurs while executing a RecipeStep
         RuntimeControl: if some step signals to hold
     """
-    tmp = os.path.join(flow.tmppath, '.tmp')
+    tmp = utilo.join(flow.tmppath, '.tmp')
     utilo.print_banner(composition.name, symbol='@')
     for current in composition.schedule:
         utilo.print_banner(current.name, symbol='*')
@@ -164,8 +163,8 @@ def run(  # pylint:disable=R1260
         if current.prefix:
             # add prefix to result of scheduling step
             name = f'{current.prefix}_{current.name}'
-        tmppath = os.path.join(flow.tmppath, name)
-        outpath = os.path.join(flow.outpath, name) if flow.outpath else None
+        tmppath = utilo.join(flow.tmppath, name)
+        outpath = utilo.join(flow.outpath, name) if flow.outpath else None
         if current.name in {'before', 'after', 'main'}:  # TODO: INCLUDE PREFIX?
             tmppath = tmp
             outpath = flow.outpath

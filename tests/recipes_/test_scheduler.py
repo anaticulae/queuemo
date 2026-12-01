@@ -7,17 +7,17 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import os
+import utilo
 
 import queuemo
 import queuemo.runtime.scheduler
 
-EXAMPLE = os.path.join(queuemo.ROOT, 'tests/example/scheduler')
-IMOM = os.path.join(EXAMPLE, 'imom')
-ERRORNEOUS = os.path.join(EXAMPLE, 'erroneous')
+EXAMPLE = utilo.join(queuemo.ROOT, 'tests/example/scheduler')
+IMOM = utilo.join(EXAMPLE, 'imom')
+ERRORNEOUS = utilo.join(EXAMPLE, 'erroneous')
 
 for item in (EXAMPLE, IMOM, ERRORNEOUS):
-    assert os.path.exists(item), item
+    assert utilo.exists(item), item
 
 
 def test_collect():

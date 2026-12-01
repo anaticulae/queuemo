@@ -17,10 +17,10 @@ def logger_start():
     tmp = configos.tmp()
     os.makedirs(tmp, exist_ok=True)
     # create log folder
-    queuemo_tmp = os.path.join(tmp, 'queuemo/log/')
+    queuemo_tmp = utilo.join(tmp, 'queuemo/log/')
     os.makedirs(queuemo_tmp, exist_ok=True)
     # determine current file name
     logfile = f'{utilo.filetime()}_{utilo.tmpname(10)}.log'
-    outpath = os.path.join(queuemo_tmp, logfile)
+    outpath = utilo.join(queuemo_tmp, logfile)
     utilo.debug(f'write global log to {outpath}')
     utilo.outfile_setup(outpath)

@@ -7,9 +7,8 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-import os
-
 import pytest
+import utilo
 import utilotest
 
 import queuemo.runtime.api
@@ -41,4 +40,4 @@ def test_run_steps(capsys, td, mp):
 def test_copy_job_to_workspace(td, mp):
     with tests.patch_todo(td, mp):
         workspace = queuemo.worker.startup.copy(tests.resources.EXAMPLE_JOB_ID)
-        assert os.path.exists(workspace), workspace
+        assert utilo.exists(workspace), workspace
