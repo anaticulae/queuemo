@@ -20,5 +20,6 @@ RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 RUN pip install .[dev]
 
 ENV VIEWO_HELPDESK=/data/helpdesk
+ENV HOVERPOWER_STORE=/data/hoverpower/repo
 
 ENTRYPOINT ["docker-entrypoint.sh"]

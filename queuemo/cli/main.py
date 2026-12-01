@@ -34,6 +34,8 @@ Config = collections.namedtuple(
 
 @utilo.saveme
 def main():
+    configos.ensure_defaults()
+    configos.makedirs()
     config = evaluate_cli()
     if config == utilo.INVALID_COMMAND:
         return utilo.INVALID_COMMAND
