@@ -1,6 +1,32 @@
 # CHANGELOG
 
 
+## v1.30.0 (2026-12-01)
+
+### Bug Fixes
+
+- **worker**: Improve debug message
+  ([`397288f`](https://github.com/anaticulae/queuemo/commit/397288f69f66943f433567362099742d4f93a535))
+
+### Chores
+
+- **requirements**: Upgrade pyproject.toml
+  ([`233724f`](https://github.com/anaticulae/queuemo/commit/233724f4193e07f7f2342b3eb56dfd81e3078e98))
+
+- **smoke**: Reduce interface
+  ([`2bb3487`](https://github.com/anaticulae/queuemo/commit/2bb34875f24a522ef9e51e89132a2b42677405a6))
+
+### Documentation
+
+- **worker**: Adjust interface
+  ([`7fa95c0`](https://github.com/anaticulae/queuemo/commit/7fa95c0050871e7bf4ac75e4b8e074db0b57efdd))
+
+### Features
+
+- **main**: Ensure app start without env vars, use default
+  ([`e638dd3`](https://github.com/anaticulae/queuemo/commit/e638dd3c1441b71a88df3a799305c87f90882781))
+
+
 ## v1.29.3 (2026-11-29)
 
 ### Chores
