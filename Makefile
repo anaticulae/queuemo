@@ -1,6 +1,9 @@
 .PHONY: docker-build docker-run build clean
 
-VERSION := $(shell git rev-parse --short HEAD 2>/dev/null || echo "latest")
+VERSION := $(shell \
+	git describe --tags --exact-match HEAD 2>/dev/null \
+	|| git rev-parse --short HEAD 2>/dev/null \
+	|| echo "latest")
 CURDIR := $(CURDIR)
 
 NAME = queuemo
