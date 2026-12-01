@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v1.30.2 (2026-12-01)
+
+### Chores
+
+- **make**: Use version tag if given
+  ([`6ee42bb`](https://github.com/anaticulae/queuemo/commit/6ee42bb36b467fbfda5d21b8e1fdc02619c211bf))
+
+
 ## v1.30.1 (2026-12-01)
 
 ### Refactoring
