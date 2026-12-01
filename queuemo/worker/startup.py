@@ -178,7 +178,7 @@ def work(workspace, config):
     )
 
 
-def jobid(path: str) -> int:
+def jobid(path: str) -> str:
     info_path = os.path.join(path, qvlink.JOB_FILE_NAME)
     assert os.path.exists(info_path), str(info_path)
     info = qvlink.load_job(info_path)
