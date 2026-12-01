@@ -82,7 +82,7 @@ def run(
         tick += 1
         if not verbose and tick % 80 == 0:  # pylint:disable=C2001
             utilo.log()  # write newline
-    utilo.log(f'\nTerminated: {tick}')
+    utilo.log(f'\nTotal ticks done: {tick}')
     return utilo.SUCCESS
 
 
