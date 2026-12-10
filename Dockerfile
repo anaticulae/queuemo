@@ -7,9 +7,9 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-FROM ghcr.io/anaticulae/baw:v1.90.4-python
+FROM ghcr.io/anaticulae/baw:v1.91.1-python
 
-ENV HOVERPOWER_STORE=/var/workdir/hoverpower/repo
+ENV HOVERPOWER_STORE=/workspace/hoverpower/repo
 
 RUN apt-get update && apt-get install -y \
     libgl1 \
@@ -27,6 +27,6 @@ COPY . /var/install
 
 RUN pip install .
 
-WORKDIR /var/workdir
+WORKDIR /workspace
 
 ENTRYPOINT ["sh", "-c"]
