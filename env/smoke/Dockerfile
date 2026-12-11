@@ -9,17 +9,31 @@
 
 FROM ghcr.io/anaticulae/queuemo-prod:current
 
-RUN apt-get update && apt-get install -y \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
+# Application configuration.
+ENV VIEWO_HELPDESK=/data/helpdesk \
+    HOVERPOWER_STORE=/data/hoverpower/repo \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
 
-# Smoketest
-COPY env/smoke/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+# Install OS dependencies as root.
+USER root
 
-RUN pip install .[dev]
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get clean
 
-ENV VIEWO_HELPDESK=/data/helpdesk
-ENV HOVERPOWER_STORE=/data/hoverpower/repo
+# Copy smoke-test entrypoint.
+COPY --chmod=0555 \
+    env/smoke/entrypoint.sh \
+    /usr/local/bin/docker-entrypoint.sh
 
-ENTRYPOINT ["docker-entrypoint.sh"]
+# Create writable directories.
+RUN mkdir -p /data/helpdesk /data/hoverpower/repo \
+    && chown -R 10001:10001 /data
+
+# Drop privileges.
+USER 10001:10001
+
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]

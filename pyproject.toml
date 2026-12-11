@@ -45,7 +45,7 @@ dependencies = [
     "tablero>=1.0.1,<2.0.0",
     "titulum>=1.0.2,<2.0.0",
     "ughost>=1.1.1,<2.0.0",
-    "utilo>=2.112.3,<3.0.0",
+    "utilo>=2.113.0,<3.0.0",
     "utilosafe>=1.1.1,<2.0.0",
     "verbo>=1.23.4,<2.0.0",
     "queuemo-findings==1.0.1",
@@ -71,8 +71,9 @@ dev = [
     "gennex==1.1.0",
     "hoverpower==1.8.1",
     "queuemo-quality==1.1.0",
-    "utilotest==1.1.1",
-    "viewo==2.31.1",
+    "utilotest==1.2.0",
+    "viewo==2.31.3",
+    "ltk_data>=1.3.0,<2.0.0",
 ]
 
 [project.urls]

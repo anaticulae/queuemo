@@ -33,49 +33,49 @@ docker-upload-prod: docker-build-prod
 
 docker-doctest: docker-build
 	docker run\
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		$(IMAGE_NAME) \
 		"baw test docs"
 
 docker-fasttest: docker-decrypt
 	docker run\
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		-v /tmp/queuemo:/tmp/queuemo \
 		$(IMAGE_NAME) \
 		"baw test fast"
 
 docker-longtest: docker-decrypt
 	docker run\
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		-v /tmp/queuemo:/tmp/queuemo \
 		$(IMAGE_NAME) \
 		"baw test long"
 
 docker-alltest: docker-decrypt
 	docker run\
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		-v /tmp/queuemo:/tmp/queuemo \
 		$(IMAGE_NAME) \
 		"baw test generate -n4 && baw test all"
 
 docker-nightly: docker-decrypt
 	docker run\
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		-v /tmp/queuemo:/tmp/queuemo \
 		$(IMAGE_NAME) \
 		"baw test generate -n4 && baw test nightly"
 
 docker-lint: docker-build
 	docker run\
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		$(IMAGE_NAME) \
 		"baw lint all"
 
 docker-decrypt: docker-build
 	docker run\
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		-v /tmp/queuemo:/tmp/queuemo \
-		-e HOVERPOWER_STORE=/var/workdir/hoverpower/repo \
+		-e HOVERPOWER_STORE=/workspace/hoverpower/repo \
 		-e HOVERPOWER_SECRET \
 		$(IMAGE_NAME) \
 		"powerdownload && powerdecrypt"
@@ -85,7 +85,7 @@ docker-release: docker-build
 		echo "Current commit is already tagged. Skipping release."; \
 	else \
 		docker run \
-			-v $(CURDIR):/var/workdir \
+			-v $(CURDIR):/workspace \
 			-e GH_TOKEN \
 			$(IMAGE_NAME) \
 			"baw release --no_test --no_linter"; \
