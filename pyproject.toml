@@ -49,6 +49,8 @@ dependencies = [
     "utilosafe>=1.1.1,<2.0.0",
     "verbo>=1.23.4,<2.0.0",
     "queuemo-findings==1.0.1",
+    "writers>=1.7.6,<2.0.0",
+    "requests>=2.34.2,<3.0.0",
 ]
 keywords = []
 classifiers = [
