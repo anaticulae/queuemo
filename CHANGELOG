@@ -1,6 +1,52 @@
 # CHANGELOG
 
 
+## v1.30.3 (2027-01-01)
+
+### Bug Fixes
+
+- **make**: Do not pass working dir to smote test
+  ([`4acad55`](https://github.com/anaticulae/queuemo/commit/4acad5539f97f6837853a0e9fb79b046c294d711))
+
+- **prod**: Adjust log path
+  ([`996d9cd`](https://github.com/anaticulae/queuemo/commit/996d9cd64ed1054aec5b8579c0ed31aadd8113a5))
+
+### Chores
+
+- **chapter**: Skip test if needed
+  ([`d5a7ce3`](https://github.com/anaticulae/queuemo/commit/d5a7ce350903216376bc7e5f9736bbfc909effdb))
+
+- **docker**: Add ignore
+  ([`5e4c632`](https://github.com/anaticulae/queuemo/commit/5e4c6326caa84e69749525b772a0ee872ea02363))
+
+- **docker**: Upgrade base image
+  ([`1bfece8`](https://github.com/anaticulae/queuemo/commit/1bfece8862c72604d7dbe045fb2647dcd1a22b02))
+
+- **docker**: Use release tag
+  ([`99200aa`](https://github.com/anaticulae/queuemo/commit/99200aae749bafcda528abf6f900df90bd72893e))
+
+- **image**: Ugprade base
+  ([`c42665a`](https://github.com/anaticulae/queuemo/commit/c42665a5ae1467c70b9ab02a71d8350dd14f01e7))
+
+- **prod**: Improve docker image
+  ([`a1e7300`](https://github.com/anaticulae/queuemo/commit/a1e7300cc4674c0eebe1a43ab42cf5611d56bd14))
+
+- **pyproject**: Ensure that content is generated
+  ([`998f653`](https://github.com/anaticulae/queuemo/commit/998f653c102f7ee99f2250ded42def62bf21841a))
+
+- **pyproject**: Ensure that gunicorn is installed
+  ([`925bfb7`](https://github.com/anaticulae/queuemo/commit/925bfb70f447979274a974ef7221a8705fc05006))
+
+- **pyproject**: Solves file permission error
+  ([`26a1c29`](https://github.com/anaticulae/queuemo/commit/26a1c29ea234f0b8897961e4b45bdc3be4a0e72a))
+
+- **requirements**: Upgrade pyproject.toml
+  ([`fc56257`](https://github.com/anaticulae/queuemo/commit/fc56257f98ebb5889b9087e6a87580a7019e34a2))
+
+- **requirements**: Upgrade pyproject.toml
+  ([`1375664`](https://github.com/anaticulae/queuemo/commit/13756643de7d1eb42afd97ed5e7f8a461aeb91b4))
+
+
 ## v1.30.2 (2026-12-01)
 
 ### Chores
