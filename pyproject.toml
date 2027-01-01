@@ -14,7 +14,7 @@ authors = [
     { name = "Helmut Konrad Schewe", email = "helmutus@outlook.com" },
 ]
 dependencies = [
-    "analp>=1.1.0,<2.0.0",
+    "analp>=1.1.5,<2.0.0",
     "bibliographia>=1.0.1,<2.0.0",
     "callidus>=1.7.1,<2.0.0",
     "capita>=1.25.3,<2.0.0",
@@ -45,10 +45,12 @@ dependencies = [
     "tablero>=1.0.1,<2.0.0",
     "titulum>=1.0.2,<2.0.0",
     "ughost>=1.1.1,<2.0.0",
-    "utilo>=2.112.3,<3.0.0",
+    "utilo>=2.114.0,<3.0.0",
     "utilosafe>=1.1.1,<2.0.0",
     "verbo>=1.23.4,<2.0.0",
     "queuemo-findings==1.0.1",
+    "writers>=1.7.6,<2.0.0",
+    "requests>=2.34.2,<3.0.0",
 ]
 keywords = []
 classifiers = [
@@ -69,10 +71,11 @@ content-type = "text/markdown"
 [project.optional-dependencies]
 dev = [
     "gennex==1.1.0",
-    "hoverpower==1.8.1",
-    "queuemo-quality==1.1.0",
-    "utilotest==1.1.1",
-    "viewo==2.31.1",
+    "hoverpower==1.8.2",
+    "queuemo-quality==1.2.0",
+    "utilotest==1.2.0",
+    "viewo[production]==2.31.4",
+    "ltk-data>=1.5.0,<2.0.0",
 ]
 
 [project.urls]

@@ -7,19 +7,54 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-FROM ghcr.io/anaticulae/queuemo-prod:current
+FROM python:3.15.2-slim AS builder
 
-RUN apt-get update && apt-get install -y \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONDONTWRITEBYTECODE=1
 
-# Smoketest
-COPY env/smoke/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+WORKDIR /build
 
-RUN pip install .[dev]
+# Install application metadata first for better build caching.
+COPY pyproject.toml README LICENSE ./
 
-ENV VIEWO_HELPDESK=/data/helpdesk
-ENV HOVERPOWER_STORE=/data/hoverpower/repo
+# Build/install application dependencies.
+RUN python -m pip install --no-cache-dir --prefix=/install .[dev]
 
-ENTRYPOINT ["docker-entrypoint.sh"]
+# --------------------------------------------------
+# Smoke image
+# --------------------------------------------------
+
+FROM ghcr.io/anaticulae/queuemo-prod:current AS smoke
+
+# Application configuration.
+ENV VIEWO_HELPDESK=/data/helpdesk \
+    HOVERPOWER_STORE=/data/hoverpower/repo \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# Install OS dependencies as root.
+USER root
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get clean
+
+# Install application.
+COPY --from=builder /install /usr/local
+
+# Copy smoke-test entrypoint.
+COPY --chmod=0555 \
+    env/smoke/entrypoint.sh \
+    /usr/local/bin/docker-entrypoint.sh
+
+# Create writable directories.
+RUN mkdir -p /data/helpdesk /data/hoverpower/repo \
+    && chown -R 10001:10001 /data
+
+# Drop privileges.
+USER 10001:10001
+
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]

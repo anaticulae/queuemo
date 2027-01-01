@@ -18,11 +18,11 @@ echo "JOBS:    ${JOBS}"
 
 for ((NUMBER=0; NUMBER < (${WORKER}-1); NUMBER++)); do
     echo "start: ${NUMBER}"
-    python -m queuemo --jobs=${JOBS} --runtime=${RUNTIME} -VV >> ${NUMBER}.log &
+    python -m queuemo --jobs=${JOBS} --runtime=${RUNTIME} -VV >> /tmp/${NUMBER}.log &
     sleep 1
 done
 echo "start: ${NUMBER}"
 echo "see progress in NUMBER.log"
 echo "running..."
 # wait for completion
-queuemo --jobs=${JOBS} --runtime=${RUNTIME} -VV >> ${NUMBER}.log
+queuemo --jobs=${JOBS} --runtime=${RUNTIME} -VV >> /tmp/${NUMBER}.log
