@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v1.30.4 (2027-01-02)
+
+### Chores
+
+- **smoke**: Create missing qcon folder
+  ([`9cd6eec`](https://github.com/anaticulae/queuemo/commit/9cd6eec5916544a2a24e071fe49eaab55f7d90b0))
+
+
 ## v1.30.3 (2027-01-01)
 
 ### Bug Fixes
