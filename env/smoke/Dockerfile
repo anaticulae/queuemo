@@ -28,8 +28,10 @@ RUN python -m pip install --no-cache-dir --prefix=/install .[dev]
 FROM ghcr.io/anaticulae/queuemo-prod:current AS smoke
 
 # Application configuration.
+# qcon:DEV_CACHED_ROOT
 ENV VIEWO_HELPDESK=/data/helpdesk \
     HOVERPOWER_STORE=/data/hoverpower/repo \
+    DEV_CACHED_ROOT=/tmp/dev/cached \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
@@ -51,8 +53,9 @@ COPY --chmod=0555 \
     /usr/local/bin/docker-entrypoint.sh
 
 # Create writable directories.
-RUN mkdir -p /data/helpdesk /data/hoverpower/repo \
-    && chown -R 10001:10001 /data
+RUN mkdir -p "$VIEWO_HELPDESK" "$HOVERPOWER_STORE" \
+    && mkdir -p "$DEV_CACHED_ROOT" \
+    && chown -R 10001:10001 /data "$DEV_CACHED_ROOT"
 
 # Drop privileges.
 USER 10001:10001
